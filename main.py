@@ -4,7 +4,12 @@ sys.setrecursionlimit(10000)
 def solve(u, masks):
     full = (1 << u) - 1 if u else 0
     if not full:
-        return []
+        return 0
+    union = 0
+    for m in masks:
+        union |= m & full
+    if union != full:
+        return -1
     seen = {}
     for i, m in enumerate(masks):
         m &= full
@@ -23,18 +28,14 @@ def solve(u, masks):
             cover[e].append((m, i))
             co[e] |= m
             x ^= b
-    # greedy upper bound
-    unc, best = full, []
+    unc, best = full, 0
     while unc:
         m, i = max(items, key=lambda x: (x[0] & unc).bit_count())
-        if not (m & unc):
-            break
-        best.append(i)
+        best += 1
         unc &= ~m
     def packing(unc):
         c = 0
         while unc:
-            # element whose co-occurring set removes fewest uncovered
             be, bv = -1, 10 ** 9
             x = unc
             while x:
@@ -51,44 +52,39 @@ def solve(u, masks):
         return c
     lb = packing(full)
     failed = {}
-    def dfs(unc, chosen, limit):
+    def dfs(unc, depth, limit):
         if not unc:
-            return list(chosen)
-        rem = limit - len(chosen)
+            return True
+        rem = limit - depth
         if rem <= 0 or failed.get(unc, -1) >= rem:
-            return None
+            return False
         if packing(unc) > rem:
             failed[unc] = max(failed.get(unc, -1), rem)
-            return None
+            return False
         maxgain = max((m & unc).bit_count() for m, _ in items)
         if (unc.bit_count() + maxgain - 1) // maxgain > rem:
             failed[unc] = max(failed.get(unc, -1), rem)
-            return None
-        # uncovered element with fewest covering sets
-        be, bc = -1, None
+            return False
+        bc = None
         x = unc
         while x:
             b = x & -x
             e = b.bit_length() - 1
             if bc is None or len(cover[e]) < len(bc):
-                be, bc = e, cover[e]
+                bc = cover[e]
                 if len(bc) <= 1:
                     break
             x ^= b
         for m, i in sorted(bc, key=lambda x: -(x[0] & unc).bit_count()):
-            chosen.append(i)
-            r = dfs(unc & ~m, chosen, limit)
-            if r is not None:
-                return r
-            chosen.pop()
+            if dfs(unc & ~m, depth + 1, limit):
+                return True
         failed[unc] = max(failed.get(unc, -1), rem)
-        return None
-    for limit in range(lb, len(best)):
+        return False
+    for limit in range(lb, best):
         failed.clear()
-        r = dfs(full, [], limit)
-        if r is not None:
-            return sorted(r)
-    return sorted(best)
+        if dfs(full, 0, limit):
+            return limit
+    return best
 
 def main():
     with open('/input/instance.txt', 'r') as f:
@@ -105,8 +101,7 @@ def main():
             for _ in range(k):
                 mask |= 1 << next(it)
             masks.append(mask)
-        ans = solve(u, masks)
-        out.append(' '.join(map(str, [len(ans)] + ans)))
+        out.append(str(solve(u, masks)))
     os.makedirs('/output', exist_ok=True)
     with open('/output/answer.txt', 'w') as f:
         f.write('\n'.join(out) + ('\n' if out else ''))
