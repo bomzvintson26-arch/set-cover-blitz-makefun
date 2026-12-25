@@ -1,47 +1,13 @@
-# set-cover-blitz-makefun
+# Set Cover Blitz: Minimum Subsets in Least CPU
 
-⚡ Set Cover Blitz: game dan solver set cover cepat untuk bersenang-senang — tutupi semua elemen dengan himpunan sesedikit mungkin, secepat mungkin!
+[![make.fun · u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499.svg)](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499)
+[![rank](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499/bomzvintson26-arch/set-cover-blitz-makefun/rank.svg)](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499)
+[![reward](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499/bomzvintson26-arch/set-cover-blitz-makefun/reward.svg)](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499)
 
-## Tentang
+[![make.fun](https://make.fun/badge.svg)](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499)
 
-Repo **makefun** ini mengubah masalah set cover (NP-hard) menjadi tantangan blitz: greedy solver, instance acak, dan papan skor ukuran cover vs waktu.
+> 
 
-## Website
+Run: `python3 main.py` (no dependencies)
 
-- Website: https://github.com/bomzvintson26-arch/set-cover-blitz-makefun
-- Topik: `makefun` · `bounty` · `makefun-bounty`
-
-## Cara main
-
-Diberikan universe `U` dan koleksi himpunan `S`, pilih subkoleksi terkecil yang gabungannya = `U`.
-
-```python
-def greedy_set_cover(universe, sets):
-    uncovered = set(universe)
-    chosen = []
-    while uncovered:
-        best = max(sets, key=lambda s: len(s & uncovered))
-        if not (best & uncovered):
-            break
-        chosen.append(best)
-        uncovered -= best
-    return chosen
-```
-
-## Bounty 🏆
-
-Bounty komunitas makefun (tanpa hadiah uang yang dijanjikan di repo ini — pengakuan di README untuk kontribusi terpilih):
-
-1. Solver lebih baik dari greedy pada instance acak (benchmark + kode).
-2. Game web blitz 60 detik: klik himpunan, cover semua elemen.
-3. Generator instance sulit dengan solusi optimal diketahui.
-
-Cara ikut: buka Issue berjudul `[bounty] ...`, lalu kirim Pull Request.
-
-## Ide awal
-
-- [ ] Generator instance + seed harian
-- [ ] Leaderboard cover terkecil
-- [ ] Visualisasi himpunan
-
-Lisensi kontribusi: MIT kecuali dinyatakan lain.
+Entered in make.fun: https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499
