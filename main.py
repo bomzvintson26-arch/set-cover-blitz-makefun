@@ -1,3 +1,4 @@
+# Set Cover Blitz: minimum subsets, exact branch and bound.
 import sys
 sys.setrecursionlimit(10000)
 
